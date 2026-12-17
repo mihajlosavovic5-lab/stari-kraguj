@@ -20,6 +20,7 @@
   --green: #2d7a45;
   --green-2: #256a3c;
   --green-cap: #71b47a;
+  --green-leaf: #44955b;
   --green-soft: #e0efdf;
   --slate: #4b504d;
   --slate-2: #343836;
@@ -113,9 +114,9 @@ section[id] { scroll-margin-top: var(--header-h); }
 .btn--sm { min-height: 40px; padding: .5em 1em; font-size: .95rem; }
 .btn--green { background: var(--green); color: #fff; box-shadow: 0 6px 16px -8px rgba(45, 122, 69, .8); }
 .btn--green:hover { background: var(--green-2); color: #fff; }
-/* "Pozovi": svetlozelena, boja kape sa ptice, sa tamnozelenim slovima (da se dobro čita) */
-.btn--leaf { background: var(--green-cap); color: #0f2a1a; box-shadow: 0 6px 16px -8px rgba(45, 122, 69, .8); }
-.btn--leaf:hover { background: #86c28e; color: #0f2a1a; }
+/* "Pozovi": svetlija zelena (između boje kape i glavne zelene) sa belim slovima */
+.btn--leaf { background: var(--green-leaf); color: #fff; text-shadow: 0 1px 1px rgba(15, 42, 26, .35); box-shadow: 0 6px 16px -8px rgba(45, 122, 69, .8); }
+.btn--leaf:hover { background: #3a8a50; color: #fff; }
 .btn--outline { background: transparent; color: var(--green); border-color: currentColor; }
 .btn--outline:hover { background: var(--green); color: #fff; border-color: var(--green); }
 /* Wolt dugme: u boji sajta, ne u boji Wolt brenda */
@@ -559,12 +560,12 @@ html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity:
 .call-fab {
   position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 90;
   display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: 999px;
-  background: var(--green-cap); color: #0f2a1a; font-weight: 600; text-decoration: none;
+  background: var(--green-leaf); color: #fff; text-shadow: 0 1px 1px rgba(15, 42, 26, .35); font-weight: 600; text-decoration: none;
   box-shadow: 0 10px 26px -8px rgba(37, 106, 60, .75);
   opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .3s, transform .3s, visibility .3s;
 }
 .call-fab.is-visible { opacity: 1; visibility: visible; transform: none; }
-.call-fab:hover { color: #0f2a1a; background: #86c28e; }
+.call-fab:hover { color: #fff; background: #3a8a50; }
 @media (min-width: 960px) { .call-fab { display: none; } }
 
 /* ---------- Prozorčići (poziv, EN) ---------- */
