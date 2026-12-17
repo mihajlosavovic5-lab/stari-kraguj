@@ -234,17 +234,7 @@ section[id] { scroll-margin-top: var(--header-h); }
   position: relative; overflow: hidden;
   padding: 36px 0 64px;
   background:
-    radial-gradient(60% 70% at 85% 30%, rgba(113, 180, 122, .20), transparent 70%),
-    radial-gradient(50% 50% at 0% 100%, rgba(75, 80, 77, .07), transparent 70%);
-}
-/* Karirana traka (kao stolnjaci u sali) na dnu hero dela */
-.hero::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px;
-  background:
-    repeating-linear-gradient(90deg, rgba(75, 80, 77, .82) 0 14px, transparent 14px 28px),
-    repeating-linear-gradient(0deg, rgba(75, 80, 77, .45) 0 7px, transparent 7px 14px),
-    #fbf7ee;
-  opacity: .9;
+    radial-gradient(60% 70% at 85% 30%, rgba(113, 180, 122, .20), transparent 70%);
 }
 .hero__grid { display: grid; gap: 28px; align-items: center; }
 .hero__copy { max-width: 640px; }
@@ -284,13 +274,13 @@ section[id] { scroll-margin-top: var(--header-h); }
 }
 
 /* ---------- Info traka ---------- */
-.strip-wrap { padding: 28px 0 0; }
+.strip-wrap { padding: 8px 0 0; }
 .strip {
   list-style: none; margin: 0; padding: 0;
   display: grid; gap: 1px; background: var(--line);
   border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
 }
-.strip__cell { background: var(--card); padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
+.strip__cell { background: var(--card); padding: 18px 20px; display: flex; gap: 14px; align-items: center; }
 .strip__icon {
   flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
   background: var(--green-soft); color: var(--green);
@@ -302,7 +292,9 @@ section[id] { scroll-margin-top: var(--header-h); }
 .strip__small { display: block; font-size: .88rem; color: var(--ink-2); }
 .strip__cell--wolt { flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; text-align: center; }
 @media (min-width: 640px) { .strip { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1040px) { .strip { grid-template-columns: 1.1fr 1.1fr 1.1fr 1fr; } }
+/* na širokom ekranu: 4 ćelije iste visine, sadržaj u svakoj vertikalno centriran, adresa u jednom redu */
+@media (min-width: 1040px) { .strip { grid-template-columns: 1fr 1.25fr 1fr 1fr; } }
+@media (min-width: 1300px) { .strip__cell:nth-child(2) .strip__value { white-space: nowrap; } }
 
 /* ---------- Sekcije ---------- */
 .section { padding: 72px 0; }
