@@ -27,8 +27,8 @@ const SITE_SR = {
      Google navodi fiksni 034 610 3326. Na vizit-karti stoje oba (plus još
      mobilni brojevi uz lična imena, koja se NAMERNO ne prikazuju na sajtu).
      Dugmad "Pozovi" zovu glavni broj (phone). */
-  phone: { display: "062 100 9106", tel: "+381621009106", international: "+381 62 100 9106" },
-  phone2: { display: "034 610 3326", tel: "+381346103326", label: "Fiksni" },
+  phone: { display: "062 100 9106", tel: "+381621009106", international: "+381 62 100 9106" }, // PROVERITI: koji broj je tačan / glavni
+  phone2: { display: "034 610 3326", tel: "+381346103326", label: "Fiksni" },                // PROVERITI: koji broj je tačan / glavni
 
   // PROVERITI: email sa vizit-karte. Ostaviti prazno "" da se ne prikazuje.
   email: "starikraguj@gmail.com",
@@ -56,6 +56,7 @@ const SITE_SR = {
      PROVERITI: Google navodi pon–sub 8:00–23:00 (ovo je upisano).
      Wolt i kudanaklopu navode pon–sub 9:00–21:00 (verovatno vreme dostave).
      short = skraćenica, acc = oblik za "otvara se u ___". */
+  // PROVERITI: radno vreme pon–sub 8:00–23:00 (Wolt navodi 9:00–21:00, verovatno samo za dostavu)
   hours: [
     { day: "Ponedeljak", short: "Pon", acc: "ponedeljak", schema: "Monday", open: "08:00", close: "23:00" },
     { day: "Utorak", short: "Uto", acc: "utorak", schema: "Tuesday", open: "08:00", close: "23:00" },
@@ -86,7 +87,7 @@ const SITE_SR = {
     // Ikonice se prikazuju samo za popunjena polja.
     website: "", // PROVERITI: zvanični sajt (nije pronađen)
     facebook: "", // PROVERITI: zvanična Facebook stranica (na vizit-karti piše "kafana stari kraguj", link nije pronađen)
-    instagram: "https://www.instagram.com/kafana_stari_kraguj_034/", // PROVERITI: nalog sa vizit-karte
+    instagram: "https://www.instagram.com/kafana_stari_kraguj_034/", // PROVERITI: da je nalog stvaran i da pripada restoranu (podatak sa vizit-karte)
   },
 
   // Navigacija u zaglavlju (id = id sekcije na stranici)
@@ -98,10 +99,12 @@ const SITE_SR = {
     { id: "kontakt", label: "Kontakt" },
   ],
 
+  /* Velika fotografija hrane na vrhu stranice. Logo (kraguj) je mali, u zaglavlju i u podnožju.
+     Ako fajl ne postoji, prikazuje se placeholder (nikako veliki crtež loga). */
   hero: {
-    // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje). Logo je sa materijala lokala; potvrditi dozvolu za korišćenje.
-    logo: "images/logo.png",
-    logoAlt: "Logo Starog Kraguja: kraguj sa zelenom šajkačom na drvenoj tabli sa natpisom Stari Kraguj",
+    image: "images/rostilj-plata.jpg", // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
+    imageAlt: "Mešano meso sa roštilja: kobasice, ćevapi i piletina sa pečenim krompirom",
+    w: 1200, h: 900,
   },
 
   /* ---------- Jelovnik ----------
@@ -109,7 +112,9 @@ const SITE_SR = {
      PROVERITI: sve cene sa vlasnikom, mogu biti zastarele.
      Opisi jela NAMERNO ne postoje (nemamo potvrđene sastojke); "note" je samo
      podatak iz samog jelovnika (gramaža, izbor). Opisi kategorija su opšti.
-     Stavka: { name: "Naziv", price: 450, note: "", show: true } */
+     Stavka: { name: "Naziv", price: 450, note: "", show: true }
+     Mala fotografija uz jelo (nije obavezna): img: "images/mini/....jpg", imgAlt: "opis".
+     Male slike su isečci 176x176 iz većih fotografija u images/. */
   menu: {
     kicker: "Jelovnik",
     title: "Od doručka do večere",
@@ -120,7 +125,7 @@ const SITE_SR = {
       {
         id: "meni-dorucak", title: "Doručak", desc: "Za početak dana u gradu.",
         items: [
-          { name: "Doručak kafane", price: 550 },
+          { name: "Doručak kafane", price: 550, img: "images/mini/dorucak.jpg", imgAlt: "Doručak: jaja, suvo meso, paradajz i ajvar" }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje). PROVERITI: da li je na slici baš „Doručak kafane”
           { name: "Prženice", price: 380 },
           { name: "Šumadijske prženice", price: 500 },
           { name: "Kačamak", price: 430 },
@@ -136,7 +141,7 @@ const SITE_SR = {
           { name: "Pohovani kačkavalj", price: 670 },
           { name: "Grilovani miročki sir", price: 800 },
           { name: "Šumadijski tretman", price: 720 },
-          { name: "Kafansko meze", price: 1390 },
+          { name: "Kafansko meze", price: 1390, img: "images/mini/meze.jpg", imgAlt: "Meze: suvo meso, kobasica, sir i masline" }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje). PROVERITI: da li je na slici baš „Kafansko meze”
           { name: "Pohovana punjena paprika", price: 800 },
         ],
       },
@@ -163,7 +168,7 @@ const SITE_SR = {
       },
       {
         id: "meni-riba", title: "Riba", desc: "",
-        items: [{ name: "Pastrmka", price: 900 }],
+        items: [{ name: "Pastrmka", price: 900, img: "images/mini/pastrmka-1.jpg", imgAlt: "Pastrmka sa krompir salatom" }], // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
       },
       {
         id: "meni-rostilj", title: "Roštilj", desc: "Jela sa roštilja.",
@@ -173,7 +178,7 @@ const SITE_SR = {
           { name: "Ćevapi na kajmaku", price: 1060 },
           { name: "Punjena pljeskavica", price: 1050 },
           { name: "Roštiljska kobasica", price: 960 },
-          { name: "Pileći file", price: 960 },
+          { name: "Pileći file", price: 960, img: "images/mini/pileci-file.jpg", imgAlt: "Grilovani pileći file" }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
           { name: "Rolovana punjena piletina", price: 1140 },
         ],
       },
@@ -224,7 +229,7 @@ const SITE_SR = {
     kicker: "Preporuka kuće",
     title: "Ako ne znate šta da poručite",
     items: [
-      { dish: "Šumadijska mućkalica", label: "Gosti je često pominju", text: "Jedno od jela koje se najčešće spominje u utiscima gostiju." },
+      { dish: "Šumadijska mućkalica", label: "Preporuka kuće", text: "Specijalitet sa sela iz jelovnika." },
       { dish: "Rebra ispod sača", label: "Specijalitet sa sela", text: "Za one koji dolaze gladni i nisu u žurbi." },
       { dish: "Dimljena butkica", label: "Za društvo", text: "Kilogram za sredinu stola, kad se sedi u većem društvu." },
       { dish: "Kačamak", label: "Za doručak", text: "Klasika za jutro, ima ga i u verziji sa više vrsta brašna." },
@@ -250,8 +255,7 @@ const SITE_SR = {
     kicker: "O nama",
     title: "Gradska kafana, domaća kuhinja",
     paragraphs: [
-      "Stari Kraguj je gradska kafana u samom centru Kragujevca, u ulici Dr Zorana Đinđića, u istom kraju sa Narodnom bibliotekom i Modernom galerijom. Ovde se svraća na doručak pre posla, na ručak u pauzi ili na večeru sa društvom.",
-      "Kuhinja je tradicionalna: čorbe, kuvana jela, roštilj i specijaliteti sa sela, uz sveže salate. Prostor je jednostavan i neuštogljen, uz tradicionalnu muziku, pa se lako ostane duže nego što ste planirali.",
+      "Stari Kraguj je gradska kafana u samom centru Kragujevca, u ulici Dr Zorana Đinđića, u istom kraju sa Narodnom bibliotekom i Modernom galerijom. Ovde se svraća na doručak pre posla, na ručak u pauzi ili na večeru sa društvom. Kuhinja je tradicionalna: čorbe, kuvana jela, roštilj i specijaliteti sa sela, uz sveže salate. Prostor je jednostavan i neuštogljen, uz tradicionalnu muziku.",
     ],
     // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
     image: "images/enterijer-2.jpg",
@@ -260,7 +264,7 @@ const SITE_SR = {
     facts: [
       { icon: "sun", title: "Doručak od 8:00", text: "Pon–sub", show: true }, // PROVERITI: vreme doručka
       { icon: "bag", title: "Dostava", text: "Preko Wolt-a", show: true },
-      { icon: "users", title: "Proslave nedeljom", text: "Do 35 osoba, uz dogovor", show: true }, // PROVERITI: sa vizit-karte, potvrditi uslove
+      { icon: "users", title: "Proslave nedeljom", text: "Do 35 osoba, uz dogovor", show: true }, // PROVERITI: potvrditi sa vlasnikom (podatak sa vizit-karte)
       { icon: "pin", title: "Centar grada", text: "Dr Zorana Đinđića 4", show: true },
       // PROVERITI: "pogodno za bicikliste" pominju gosti. Prikazati samo ako vlasnik potvrdi (show: true).
       { icon: "bike", title: "Svratite biciklom", text: "Prijatno mesto za bicikliste", show: false },
@@ -302,16 +306,15 @@ const SITE_SR = {
   },
 
   /* ---------- Utisci ----------
-     Sažeci tema iz recenzija, SVOJIM rečima, bez imena gostiju i osoblja. */
+     Sažeci tema iz recenzija, SVOJIM rečima, bez imena gostiju i osoblja.
+     Tri kartice: usluga, hrana, cena i kvalitet. Mućkalica se samo "pominje", ne tvrdi se da je najhvaljenija. */
   reviews: {
     kicker: "Utisci gostiju",
     title: "Šta gosti najčešće ističu",
     themes: [
       { icon: "smile", title: "Usluga", text: "Osoblje se u utiscima opisuje kao ljubazno i pažljivo, a gosti se osećaju dobrodošlo." },
       { icon: "utensils", title: "Hrana", text: "Ukusno i sveže. Pominju se salate, čorba, mešano meso sa roštilja, mućkalica, ukiseljeni kupus i domaća rakija." },
-      { icon: "music", title: "Ambijent", text: "Jednostavan i neuštogljen prostor uz tradicionalnu muziku, podjednako za doručak, ručak i večeru." },
       { icon: "wallet", title: "Cena i kvalitet", text: "Čest komentar je dobar odnos cene i kvaliteta. Jedan gost navodi oko 10 € po osobi za večeru sa roštiljem." },
-      { icon: "clock", title: "Gužva", text: "Kafana je često puna, pa se ponekad kratko sačeka sto. Gosti kažu da se isplati." },
     ],
     note: "Sažeci su napisani na osnovu javnih recenzija na Google-u i Wolt-u.",
   },
@@ -359,7 +362,7 @@ const SITE_EN = {
   ],
   rating: { countLabel: "160+ reviews" },
   nav: [{ label: "Menu" }, { label: "About us" }, { label: "Gallery" }, { label: "Reviews" }, { label: "Contact" }],
-  hero: { logoAlt: "Stari Kraguj logo: a hawk wearing a green šajkača cap on a wooden sign reading Stari Kraguj" },
+  hero: { imageAlt: "Mixed grilled meat: sausages, ćevapi and chicken with roast potatoes" },
   menu: {
     kicker: "Menu",
     title: "From breakfast to dinner",
@@ -383,7 +386,7 @@ const SITE_EN = {
     kicker: "House recommendations",
     title: "If you don't know what to order",
     items: [
-      { label: "Often mentioned by guests", text: "One of the dishes guests mention most often in their reviews." },
+      { label: "House recommendation", text: "A village speciality from the menu." },
       { label: "Village speciality", text: "For those who arrive hungry and are in no hurry." },
       { label: "For a group", text: "A kilo for the middle of the table when you are sitting with a bigger group." },
       { label: "For breakfast", text: "A morning classic, also available made with several kinds of flour." },
@@ -399,8 +402,7 @@ const SITE_EN = {
     kicker: "About us",
     title: "City tavern, home cooking",
     paragraphs: [
-      "Stari Kraguj is a city tavern right in the centre of Kragujevac, on Dr Zorana Đinđića street, in the same area as the National Library and the Modern Gallery. People drop in here for breakfast before work, lunch on a break or dinner with friends.",
-      "The cuisine is traditional: soups, cooked dishes, grilled meats and village specialities, with fresh salads. The space is simple and unstuffy, with traditional music, so it is easy to stay longer than you planned.",
+      "Stari Kraguj is a city tavern right in the centre of Kragujevac, on Dr Zorana Đinđića street, in the same area as the National Library and the Modern Gallery. People drop in here for breakfast before work, lunch on a break or dinner with friends. The cuisine is traditional: soups, cooked dishes, grilled meats and village specialities, with fresh salads. The space is simple and unstuffy, with traditional music.",
     ],
     imageAlt: "Interior of Stari Kraguj in the evening, tables under pendant lamps",
     facts: [
@@ -435,9 +437,7 @@ const SITE_EN = {
     themes: [
       { title: "Service", text: "Staff are described in reviews as kind and attentive, and guests feel welcome." },
       { title: "Food", text: "Tasty and fresh. Guests mention salads, soup, mixed grilled meat, mućkalica, pickled cabbage and homemade rakija." },
-      { title: "Atmosphere", text: "A simple, unstuffy space with traditional music, equally good for breakfast, lunch and dinner." },
       { title: "Price and quality", text: "A common comment is good value for money. One guest mentions around €10 per person for a dinner with grilled meat." },
-      { title: "Crowds", text: "The tavern is often full, so you may wait briefly for a table. Guests say it is worth it." },
     ],
     note: "Summaries are based on public reviews on Google and Wolt.",
   },
@@ -512,7 +512,7 @@ const UI = {
     fabAria: (n) => `Pozovi ${n}`,
     callTitle: "Pozovite nas", callHint: "Pozovite sa telefona ili kopirajte broj.", copy: "Kopiraj broj", copied: "Kopirano ✓", copyFail: "Označi broj i kopiraj", close: "Zatvori",
     zoom: "Uvećaj fotografiju: ", lbLabel: "Uvećana fotografija", lbPrev: "Prethodna fotografija", lbNext: "Sledeća fotografija",
-    ph: "Fotografija uskoro", loading: "Učitavanje sajta",
+    ph: "Fotografija uskoro",
   },
   en: {
     metaTitle: "Stari Kraguj Kragujevac | City tavern in the centre: breakfast, grill, home-style dishes",
@@ -532,7 +532,7 @@ const UI = {
     fabAria: (n) => `Call ${n}`,
     callTitle: "Call us", callHint: "Call from your phone or copy the number.", copy: "Copy number", copied: "Copied ✓", copyFail: "Select the number and copy it", close: "Close",
     zoom: "Enlarge photo: ", lbLabel: "Enlarged photo", lbPrev: "Previous photo", lbNext: "Next photo",
-    ph: "Photo coming soon", loading: "Loading the site",
+    ph: "Photo coming soon",
   },
 };
 
@@ -584,11 +584,13 @@ const findDish = (name) => {
 };
 
 /* Jedno jelo u jelovniku: naziv (uvek srpski), napomena i, na engleskom, kratak prevod ispod naziva. */
-const menuItem = (i) => {
+const menuItem = (i, thumb = true) => {
   const en = LANG === "en";
   const gloss = en ? GLOSS_EN[i.name] : "";
   const note = en && NOTE_EN[i.note] ? NOTE_EN[i.note] : i.note;
-  return `<li class="menu-item">
+  const pic = thumb && i.img;
+  return `<li class="menu-item${pic ? " has-thumb" : ""}">
+    ${pic ? `<img class="menu-item__thumb" src="${esc(i.img)}" alt="${esc(i.imgAlt || i.name)}" width="176" height="176" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
     <span class="menu-item__name">${esc(i.name)}${note ? ` <small>${esc(note)}</small>` : ""}${gloss ? `<em class="menu-item__gloss">${esc(gloss)}</em>` : ""}</span>
     ${i.price ? `<span class="menu-item__price">${esc(price(i.price))}</span>` : ""}
   </li>`;
@@ -745,12 +747,12 @@ function renderHero() {
           ${ratingLink()}
         </div>
       </div>
-      <div class="hero__art reveal">
-        <div class="hero__stamp">
-          ${imgBox(SITE.hero.logo, SITE.hero.logoAlt, "hero__logo", { eager: true, w: 520, h: 508 })}
+      <figure class="hero__art reveal">
+        <div class="hero__photo">
+          ${imgBox(SITE.hero.image, SITE.hero.imageAlt, "hero__img", { eager: true, w: SITE.hero.w, h: SITE.hero.h })}
         </div>
         <p class="hero__note hand" aria-hidden="true">${esc(compactHours()[0])}</p>
-      </div>
+      </figure>
     </div>`;
 }
 
@@ -802,7 +804,7 @@ function renderMenu() {
               ${c.desc ? `<p>${esc(c.desc)}</p>` : ""}
             </header>
             <ul class="menu-list">
-              ${c.items.map(menuItem).join("")}
+              ${c.items.map((i) => menuItem(i)).join("")}
             </ul>
           </section>`).join("")}
       </div>
@@ -846,7 +848,7 @@ function renderBreakfast() {
       <div class="breakfast__copy">
         ${sectionHead(b.kicker, b.title, "dorucak", `<p class="section-lead">${esc(b.text)}</p>`)}
         <ul class="menu-list menu-list--single reveal">
-          ${b.dishes.map(findDish).filter(Boolean).map(menuItem).join("")}
+          ${b.dishes.map(findDish).filter(Boolean).map((i) => menuItem(i, false)).join("")}
         </ul>
         <a class="link-arrow reveal" href="#meni-dorucak">${esc(t("fullBreakfast"))} ${icon("arrow")}</a>
       </div>
@@ -969,7 +971,8 @@ function renderFooter() {
   const socials = socialLinks();
   $("[data-render='footer']").innerHTML = `
     <div class="container footer__grid">
-      <div>
+      <div class="footer__brand">
+        <img class="footer__logo" src="images/logo-ptica.png" alt="" width="240" height="164" loading="lazy" decoding="async">
         <p class="footer__name">${esc(SITE.name)}</p>
         <p class="footer__tag">${esc(SITE.kicker)}</p>
       </div>
@@ -1008,7 +1011,7 @@ function renderSchema() {
     name: SITE.name,
     telephone: SITE.phone.international,
     url: base,
-    image: new URL(SITE.hero.logo, base).href,
+    image: new URL(SITE.hero.image, base).href,
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.address.street,
@@ -1215,43 +1218,16 @@ function renderAll() {
   bindFab();
 }
 
-/* Isti ekran za učitavanje (ptica i krug koji se vrti) prikazuje se i dok se menja jezik.
-   Šablon se uzima iz index.html čim se stranica pokrene (PL_TEMPLATE), jer se original posle učitavanja briše. */
-let PL_TEMPLATE = "";
-let switching = false;
-
-function showPreloader() {
-  const box = document.createElement("div");
-  box.innerHTML = PL_TEMPLATE.trim();
-  const pl = box.firstElementChild;
-  pl.setAttribute("aria-label", t("loading"));
-  pl.classList.add("is-done");                      // počinje providan...
-  pl.style.transition = "opacity .25s ease, visibility .25s ease"; // ...i brzo se pojavi
-  document.body.prepend(pl);
-  document.documentElement.classList.add("is-loading");
-  pl.getBoundingClientRect();                       // da pregledač zabeleži početno stanje
-  pl.classList.remove("is-done");
-  return pl;
-}
-
+/* Promena jezika: stranica se odmah ispiše na drugom jeziku, bez ekrana za učitavanje,
+   a položaj na stranici ostaje isti. */
 function setLang(l) {
-  if (l === LANG || switching || !PL_TEMPLATE) return;
-  switching = true;
+  if (l === LANG) return;
   try { localStorage.setItem("sk-lang", l); } catch (e) { /* privatni režim: izbor se samo ne pamti */ }
   const y = window.scrollY;
-  const t0 = performance.now();
-  showPreloader();
-  setTimeout(() => {               // ekran je sada pokrio stranicu; ispod njega menjamo jezik
-    useLang(l);
-    renderAll();
-    const pl = $("#preloader");
-    if (pl) pl.setAttribute("aria-label", t("loading")); // natpis za čitače ekrana na novom jeziku
-    window.scrollTo({ top: y, behavior: "instant" });
-    Promise.race([whenAssetsReady(1500), new Promise((r) => setTimeout(r, 4000))]).then(() => {
-      hidePreloader(t0, 1100);     // krug se vidljivo okrene bar jednom
-      setTimeout(() => { switching = false; }, 1100 + 700);
-    });
-  }, 300);
+  useLang(l);
+  renderAll();
+  window.scrollTo({ top: y, behavior: "instant" });
+  markLoaded();
 }
 
 function startLang() {
@@ -1267,7 +1243,7 @@ function initLang() {
 /* ---------- Efekti pri skrolu ----------
    Suptilno, i isključeno ako korisnik ima uključeno "smanjeno kretanje".
    - traka napretka na vrhu, senka ispod zaglavlja
-   - blagi parallax na logou u hero delu
+   - blagi parallax na fotografiji u hero delu
    - aktivna stavka glavnog menija prati sekciju na ekranu
    - elementi se nežno pojavljuju SVAKI put kad uđu na ekran (i naniže i naviše)
    bindScrollTargets() se poziva posle svakog ispisivanja stranice. */
@@ -1408,44 +1384,9 @@ function initCall() {
   dlg.addEventListener("cancel", (e) => { e.preventDefault(); closeDlg(); }); // taster Esc
 }
 
-/* ---------- Ekran za učitavanje ----------
-   Pokriva stranicu dok se ne učitaju fontovi, logo i mapa, pa se sajt pojavi odjednom.
-   Fotografije niže na stranici imaju loading="lazy"; posle prikaza stranice one se
-   tiho preuzimaju u pozadini (warmImages), pa su spremne kad se do njih dođe. */
-const PRELOAD = { MIN_SHOW: 450, MAX_WAIT: 5000, FONT_WAIT: 2500, MAP_WAIT: 4000 };
-
-function whenAssetsReady(mapWait = PRELOAD.MAP_WAIT) {
-  const imgs = $$("img:not([loading='lazy'])").filter((i) => !i.closest("dialog")).map((img) => new Promise((res) => {
-    if (img.complete) return res();
-    img.addEventListener("load", res, { once: true });
-    img.addEventListener("error", res, { once: true });
-  }));
-  // mapa se učitava odmah (bez lazy), pa je spremna kad se stigne do dna
-  const maps = $$("iframe").map((f) => new Promise((res) => {
-    f.addEventListener("load", res, { once: true });
-    setTimeout(res, mapWait);
-  }));
-  const fonts = Promise.race([
-    (document.fonts && document.fonts.ready) || Promise.resolve(),
-    new Promise((r) => setTimeout(r, PRELOAD.FONT_WAIT)),
-  ]);
-  return Promise.all([...imgs, ...maps, fonts]);
-}
-
-function hidePreloader(startedAt, minShow = PRELOAD.MIN_SHOW) {
-  const pl = $("#preloader");
-  const finish = () => {
-    document.documentElement.classList.remove("is-loading");
-    syncHeaderHeight();
-    // slike koje su se učitale pre nego što je onload stigao da se zakači
-    $$(".img-box img").forEach((i) => { if (i.complete && i.naturalWidth) i.parentNode.classList.add("is-loaded"); });
-    if (!pl) return;
-    pl.style.transition = ""; // polako bledi (podrazumevani stil iz index.html)
-    pl.classList.add("is-done");
-    setTimeout(() => pl.remove(), 700);
-  };
-  const wait = Math.max(0, minShow - (performance.now() - startedAt));
-  setTimeout(finish, wait);
+/* Slike koje su se učitale pre nego što je onload stigao da se zakači dobijaju is-loaded. */
+function markLoaded() {
+  $$(".img-box img").forEach((i) => { if (i.complete && i.naturalWidth) i.parentNode.classList.add("is-loaded"); });
 }
 
 /* Posle prikaza stranice, u pozadini preuzmi i ostale fotografije (redom),
@@ -1458,8 +1399,6 @@ function warmImages() {
 
 /* ---------- Pokretanje ---------- */
 document.addEventListener("DOMContentLoaded", () => {
-  const pl0 = $("#preloader");
-  PL_TEMPLATE = pl0 ? pl0.outerHTML : "";   // za ponovno prikazivanje pri promeni jezika
   renderSchema();   // šema za Google uvek na srpskom (podrazumevani jezik sajta)
   startLang();      // srpski, ili engleski ako je ranije izabran / ?lang=en
   renderAll();
@@ -1474,9 +1413,6 @@ document.addEventListener("DOMContentLoaded", () => {
   bindScrollTargets(); // posle što je posmatrač stvoren
   initCall();
 
-  const t0 = performance.now();
-  Promise.race([whenAssetsReady(), new Promise((r) => setTimeout(r, PRELOAD.MAX_WAIT))]).then(() => {
-    hidePreloader(t0);
-    setTimeout(warmImages, 800);
-  });
+  markLoaded();
+  window.addEventListener("load", () => { markLoaded(); syncHeaderHeight(); setTimeout(warmImages, 800); });
 });

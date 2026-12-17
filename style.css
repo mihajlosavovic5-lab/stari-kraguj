@@ -256,21 +256,18 @@ section[id] { scroll-margin-top: var(--header-h); }
 .hero__cta .btn { flex: 1 1 100%; }
 .hero__meta { display: flex; flex-direction: column; gap: 10px; }
 
-.hero__art { position: relative; justify-self: center; width: min(420px, 86vw); transform: translateY(var(--py, 0)); }
-.hero__stamp {
-  position: relative; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%, #fffaf0 0 55%, var(--paper-2) 100%);
-  box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
-  display: grid; place-items: center;
+/* Velika fotografija hrane, kao odštampana slika na papiru (beli okvir, blago nakošena) */
+.hero__art { position: relative; justify-self: center; width: 100%; max-width: 620px; margin: 0; transform: translateY(var(--py, 0)); }
+.hero__photo {
+  padding: 10px; background: var(--card); border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(40, 30, 10, .08), 0 30px 60px -24px rgba(40, 30, 10, .45);
+  transform: rotate(1.2deg);
 }
-.hero__stamp::before {
-  content: ""; position: absolute; inset: 12px; border-radius: 50%;
-  border: 2px dashed rgba(30, 74, 55, .35);
-}
-.img-box.hero__logo { width: 84%; background: none; border-radius: 0; overflow: visible; }
-.hero__logo img { width: 100%; height: auto; }
+.img-box.hero__img { aspect-ratio: 4 / 3; border-radius: 12px; }
+.hero__img img { height: 100%; object-fit: cover; }
+.img-box.hero__img.is-missing { min-height: 0; }
 .hero__note {
-  position: absolute; left: -4px; bottom: 6%; margin: 0;
+  position: absolute; left: -6px; bottom: -14px; margin: 0;
   background: var(--card); padding: 4px 14px 6px; border-radius: 8px; box-shadow: var(--shadow);
   transform: rotate(-6deg); font-size: 1.35rem; color: var(--bordo);
 }
@@ -281,8 +278,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 }
 @media (min-width: 960px) {
   .hero { padding: 56px 0 88px; }
-  .hero__grid { grid-template-columns: 1.15fr .85fr; gap: 48px; }
-  .hero__art { width: min(440px, 100%); }
+  .hero__grid { grid-template-columns: 1fr 1fr; gap: 56px; }
 }
 
 /* ---------- Info traka ---------- */
@@ -380,6 +376,13 @@ section.menu-cat { scroll-margin-top: calc(var(--header-h) + var(--menunav-h) + 
   break-inside: avoid;
 }
 .menu-list .menu-item:last-child { border-bottom: 0; }
+/* mala fotografija uz jelo */
+.menu-item.has-thumb { align-items: center; }
+.menu-item__thumb {
+  flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--line), 0 4px 10px -6px rgba(40, 30, 10, .4);
+}
+.has-thumb .menu-item__name { flex: 1; }
 .menu-item__name { font-weight: 500; font-size: 1.04rem; }
 .menu-item__name small { display: inline-block; font-weight: 400; font-size: .84rem; color: var(--ink-2); font-style: italic; }
 .menu-item__price {
@@ -580,6 +583,7 @@ html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity:
 .site-footer a { color: #fff; }
 .site-footer a:hover { color: var(--gold); }
 .footer__grid { display: grid; gap: 24px; }
+.footer__logo { display: block; width: 64px; height: auto; margin-bottom: 10px; }
 .footer__name { font-family: var(--font-head); font-weight: 700; font-size: 2rem; color: #fff; margin: 0 0 4px; }
 .footer__tag { font-family: var(--font-hand); font-size: 1.35rem; color: var(--gold); }
 .footer__h { font-family: var(--font-body); font-size: .76rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
