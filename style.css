@@ -1,7 +1,7 @@
 /* =====================================================================
    STARI KRAGUJ — style.css
    Svetla tema: krem papir (stari jelovnik), tamnozelena (šajkača iz logoa)
-   i bordo za cene. Mobile-first: osnovni stil je za telefon, a
+   i tamnosiva za cene i detalje. Mobile-first: osnovni stil je za telefon, a
    @media (min-width: ...) blokovi dodaju raspored za veće ekrane.
    Boje i fontovi se menjaju na jednom mestu: :root ispod.
    ===================================================================== */
@@ -21,8 +21,8 @@
   --green-2: #256a3c;
   --green-cap: #71b47a;
   --green-soft: #e0efdf;
-  --bordo: #8b2635;
-  --bordo-2: #741d2b;
+  --slate: #4b504d;
+  --slate-2: #343836;
   --gold: #f0d899;
   --cream-on-green: #f7f1e2;
 
@@ -63,14 +63,14 @@ img { max-width: 100%; display: block; }
 h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.1; margin: 0 0 .5em; letter-spacing: -.005em; }
 p { margin: 0 0 1em; }
 a { color: var(--green); text-underline-offset: 3px; }
-a:hover { color: var(--bordo); }
+a:hover { color: var(--slate); }
 .tel, a[href^="tel:"] { text-decoration: none; } /* brojevi telefona bez podvlačenja */
 .plain { text-decoration: none; }
 .muted { color: var(--ink-2); }
 address { font-style: normal; }
 button { font: inherit; }
 
-:focus-visible { outline: 3px solid var(--bordo); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--slate); outline-offset: 3px; border-radius: 6px; }
 .section--green :focus-visible, .site-footer :focus-visible { outline-color: var(--gold); }
 
 .sr-only {
@@ -89,12 +89,12 @@ main:focus { outline: none; }
 section[id] { scroll-margin-top: var(--header-h); }
 
 /* Rukopisni detalj (Caveat) */
-.hand { font-family: var(--font-hand); font-weight: 600; font-size: 1.45rem; line-height: 1.1; color: var(--bordo); margin: 0 0 .35em; }
+.hand { font-family: var(--font-hand); font-weight: 600; font-size: 1.45rem; line-height: 1.1; color: var(--slate); margin: 0 0 .35em; }
 
 /* Traka napretka čitanja na vrhu */
 #progress {
   position: fixed; inset: 0 0 auto; height: 3px; z-index: 120;
-  background: linear-gradient(90deg, var(--green), var(--bordo));
+  background: linear-gradient(90deg, var(--green), var(--slate));
   transform-origin: 0 50%; transform: scaleX(0);
 }
 
@@ -133,8 +133,8 @@ section[id] { scroll-margin-top: var(--header-h); }
   display: inline-flex; align-items: center; flex-wrap: wrap; gap: .1em .4em; margin: 0;
   font-size: .98rem; color: var(--ink-2);
 }
-.status__dot { width: 10px; height: 10px; border-radius: 50%; background: #a23a3a; box-shadow: 0 0 0 4px rgba(162, 58, 58, .16); margin-right: .25em; }
-.status__label { color: var(--bordo); font-weight: 600; }
+.status__dot { width: 10px; height: 10px; border-radius: 50%; background: #7a7f7b; box-shadow: 0 0 0 4px rgba(122, 127, 123, .2); margin-right: .25em; }
+.status__label { color: var(--slate); font-weight: 600; }
 .status.is-open .status__dot { background: var(--green-cap); box-shadow: 0 0 0 4px rgba(113, 180, 122, .28); animation: pulse 2.4s ease-in-out infinite; }
 .status.is-open .status__label { color: #25683c; }
 .status--sm { font-size: .88rem; display: flex; }
@@ -146,7 +146,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .rating-line { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .35em; color: var(--ink); text-decoration: none; font-size: .98rem; }
 .rating-line strong { font-size: 1.05rem; }
 .rating-line__meta { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-.rating-line:hover .rating-line__meta { color: var(--bordo); }
+.rating-line:hover .rating-line__meta { color: var(--slate); }
 
 /* ---------- Zaglavlje ---------- */
 .site-header {
@@ -203,7 +203,7 @@ section[id] { scroll-margin-top: var(--header-h); }
   display: block; padding: 12px 4px; text-decoration: none; color: var(--ink);
   font-family: var(--font-head); font-weight: 600; font-size: 1.25rem; border-bottom: 1px dashed var(--line);
 }
-.nav__list a.is-active:not(.btn) { color: var(--bordo); }
+.nav__list a.is-active:not(.btn) { color: var(--slate); }
 .nav__call { margin-top: 12px; }
 .nav__call .btn { width: 100%; }
 
@@ -219,11 +219,11 @@ section[id] { scroll-margin-top: var(--header-h); }
     position: relative; padding: 8px 12px; border: 0; font-family: var(--font-body); font-weight: 500; font-size: .98rem; color: var(--ink);
   }
   .nav__list a:not(.btn)::after {
-    content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--bordo);
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--slate);
     transform: scaleX(0); transform-origin: left; transition: transform .25s;
   }
   .nav__list a:not(.btn):hover::after, .nav__list a.is-active:not(.btn)::after { transform: scaleX(1); }
-  .nav__list a.is-active:not(.btn) { color: var(--bordo); }
+  .nav__list a.is-active:not(.btn) { color: var(--slate); }
   .nav__call { margin: 0 0 0 10px; }
   .header__inner { min-height: 76px; }
   .logo__mark { width: 60px; }
@@ -235,14 +235,14 @@ section[id] { scroll-margin-top: var(--header-h); }
   padding: 36px 0 64px;
   background:
     radial-gradient(60% 70% at 85% 30%, rgba(113, 180, 122, .20), transparent 70%),
-    radial-gradient(50% 50% at 0% 100%, rgba(139, 38, 53, .07), transparent 70%);
+    radial-gradient(50% 50% at 0% 100%, rgba(75, 80, 77, .07), transparent 70%);
 }
 /* Karirana traka (kao stolnjaci u sali) na dnu hero dela */
 .hero::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px;
   background:
-    repeating-linear-gradient(90deg, rgba(139, 38, 53, .82) 0 14px, transparent 14px 28px),
-    repeating-linear-gradient(0deg, rgba(139, 38, 53, .45) 0 7px, transparent 7px 14px),
+    repeating-linear-gradient(90deg, rgba(75, 80, 77, .82) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(0deg, rgba(75, 80, 77, .45) 0 7px, transparent 7px 14px),
     #fbf7ee;
   opacity: .9;
 }
@@ -271,7 +271,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .hero__note {
   position: absolute; left: -6px; bottom: -14px; margin: 0;
   background: var(--card); padding: 4px 14px 6px; border-radius: 8px; box-shadow: var(--shadow);
-  transform: rotate(-6deg); font-size: 1.35rem; color: var(--bordo);
+  transform: rotate(-6deg); font-size: 1.35rem; color: var(--slate);
 }
 
 @media (min-width: 560px) {
@@ -298,7 +298,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .strip__label { display: block; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
 .strip__value { font-family: var(--font-head); font-size: 1.22rem; font-weight: 600; color: var(--ink); display: block; line-height: 1.25; }
 .strip__cell a { text-decoration: none; }
-.strip__cell a:hover .strip__value { color: var(--bordo); }
+.strip__cell a:hover .strip__value { color: var(--slate); }
 .strip__small { display: block; font-size: .88rem; color: var(--ink-2); }
 .strip__cell--wolt { flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; text-align: center; }
 @media (min-width: 640px) { .strip { grid-template-columns: 1fr 1fr; } }
@@ -313,7 +313,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .section-head { max-width: 720px; margin-bottom: 34px; }
 .kicker {
   display: inline-flex; align-items: center; gap: 10px; margin: 0 0 .6em;
-  font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--bordo);
+  font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--slate);
 }
 .kicker::before { content: ""; width: 26px; height: 2px; background: currentColor; }
 .section-head h2 { font-size: clamp(2rem, 6.5vw, 3rem); color: var(--green); }
@@ -354,7 +354,7 @@ section.menu-cat { scroll-margin-top: calc(var(--header-h) + 6px); }
 .menu-item__name { font-weight: 500; font-size: 1.04rem; }
 .menu-item__name small { display: inline-block; font-weight: 400; font-size: .84rem; color: var(--ink-2); font-style: italic; }
 .menu-item__price {
-  flex: none; font-family: var(--font-head); font-weight: 700; font-size: 1.12rem; color: var(--bordo);
+  flex: none; font-family: var(--font-head); font-weight: 700; font-size: 1.12rem; color: var(--slate);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 
@@ -405,7 +405,7 @@ section.menu-cat { scroll-margin-top: calc(var(--header-h) + 6px); }
 /* ---------- Slike i placeholder ---------- */
 .img-box {
   position: relative; overflow: hidden; border-radius: var(--radius);
-  background: var(--paper-2) linear-gradient(135deg, rgba(45, 122, 69, .06), rgba(139, 38, 53, .06));
+  background: var(--paper-2) linear-gradient(135deg, rgba(45, 122, 69, .06), rgba(75, 80, 77, .06));
 }
 .img-box img { width: 100%; height: auto; transition: opacity .5s ease, transform .6s ease; }
 html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity: 0; }
@@ -425,7 +425,7 @@ html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity:
 .breakfast__img img { aspect-ratio: 4 / 5; object-fit: cover; }
 .breakfast__media figcaption {
   position: absolute; right: -6px; top: 18px; margin: 0;
-  background: var(--bordo); color: #fff; padding: 4px 16px 8px; border-radius: 8px; transform: rotate(4deg);
+  background: var(--slate); color: #fff; padding: 4px 16px 8px; border-radius: 8px; transform: rotate(4deg);
   font-size: 1.5rem; box-shadow: var(--shadow);
 }
 .breakfast__copy .section-head { margin-bottom: 18px; }
@@ -442,7 +442,7 @@ html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity:
 .about { display: grid; gap: 28px; }
 .about__text p { font-size: 1.1rem; }
 .about__text p:first-child::first-letter {
-  float: left; font-family: var(--font-head); font-weight: 700; color: var(--bordo);
+  float: left; font-family: var(--font-head); font-weight: 700; color: var(--slate);
   font-size: 3.6em; line-height: .82; padding: .06em .1em 0 0;
 }
 .about__media { margin: 0; }
@@ -498,7 +498,7 @@ html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity:
   padding: 20px 22px; border-radius: var(--radius-sm); background: var(--card); border: 1px solid var(--line);
   border-left: 4px solid var(--green);
 }
-.theme:nth-child(even) { border-left-color: var(--bordo); }
+.theme:nth-child(even) { border-left-color: var(--slate); }
 .theme__icon { color: var(--green); }
 .theme h3 { display: inline; font-size: 1.3rem; margin-left: 8px; }
 .theme p { margin: 8px 0 0; color: var(--ink-2); }
@@ -519,7 +519,7 @@ html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity:
 .hours th, .hours td { padding: 10px 10px; text-align: left; border-bottom: 1px dashed var(--line); }
 .hours td { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
 .hours th { font-weight: 500; }
-.hours tr.is-closed td { color: var(--bordo); }
+.hours tr.is-closed td { color: var(--slate); }
 .hours tr.is-today { background: var(--green-soft); }
 .hours tr.is-today th, .hours tr.is-today td { font-weight: 700; color: var(--green-2); }
 .hours tr.is-today th { border-radius: 8px 0 0 8px; }
@@ -527,10 +527,10 @@ html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity:
 .today-badge { display: none; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--green); color: #fff; font-size: .72rem; font-weight: 600; letter-spacing: .04em; vertical-align: 2px; }
 .is-today .today-badge { display: inline-block; }
 .contact__list p { margin: 0 0 10px; }
-.tel--big { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; color: var(--bordo); display: inline-flex; align-items: center; gap: 8px; }
+.tel--big { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; color: var(--slate); display: inline-flex; align-items: center; gap: 8px; }
 .landmarks { margin: 0; padding-left: 1.1em; color: var(--ink-2); }
 .landmarks li { margin-bottom: 4px; }
-.landmarks li::marker { color: var(--bordo); }
+.landmarks li::marker { color: var(--slate); }
 .socials { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .socials a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line); }
 .socials a:hover { border-color: var(--green); }
@@ -604,7 +604,7 @@ html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity:
 @keyframes copy-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
 /* atribut hidden mora da pobedi display iz .btn (dugme "Pozovi" u prozorčiću se krije na računaru) */
 .call__link[hidden], [hidden] { display: none !important; }
-.call__number { font-family: var(--font-head); font-weight: 700; font-size: 2rem; color: var(--bordo); margin: 0 0 4px; user-select: all; }
+.call__number { font-family: var(--font-head); font-weight: 700; font-size: 2rem; color: var(--slate); margin: 0 0 4px; user-select: all; }
 .call__alt { color: var(--ink-2); margin: 0 0 10px; }
 .call__hint { color: var(--ink-2); font-size: .95rem; }
 .call__actions { display: flex; flex-wrap: wrap; gap: 10px; }
