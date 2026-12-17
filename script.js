@@ -1220,7 +1220,7 @@ function renderAll() {
 
 /* Promena jezika: preko stranice se na kratko prikaže ekran sa pticom i krugom koji se vrti,
    ispod njega se sajt ispiše na drugom jeziku, pa ekran nestane. Položaj na stranici ostaje isti.
-   Pri otvaranju sajta ovaj ekran se NE prikazuje (šablon je u <template id="lang-screen"> u index.html). */
+   Šablon je u <template id="lang-screen"> u index.html. Isti ekran se vidi i pri otvaranju sajta (#preloader). */
 const LANG_SCREEN = { MIN_SHOW: 1100, MAX_WAIT: 2500 };
 let switching = false;
 
@@ -1238,7 +1238,7 @@ function showLangScreen() {
   return pl;
 }
 
-function hideLangScreen(pl, startedAt) {
+function hideLangScreen(pl, startedAt, minShow = LANG_SCREEN.MIN_SHOW) {
   const finish = () => {
     document.documentElement.classList.remove("is-loading");
     syncHeaderHeight();
@@ -1248,7 +1248,7 @@ function hideLangScreen(pl, startedAt) {
     pl.classList.add("is-done");
     setTimeout(() => pl.remove(), 700);
   };
-  setTimeout(finish, Math.max(0, LANG_SCREEN.MIN_SHOW - (performance.now() - startedAt)));
+  setTimeout(finish, Math.max(0, minShow - (performance.now() - startedAt)));
 }
 
 // fontovi i slike na vrhu stranice (najduže MAX_WAIT ms, da ekran ne ostane zaglavljen)
@@ -1464,6 +1464,12 @@ document.addEventListener("DOMContentLoaded", () => {
   bindScrollTargets(); // posle što je posmatrač stvoren
   initCall();
 
-  markLoaded();
-  window.addEventListener("load", () => { markLoaded(); syncHeaderHeight(); setTimeout(warmImages, 800); });
+  // Ekran za učitavanje pri otvaranju: nestaje kad se učitaju fontovi, slike na vrhu i mapa
+  // (mapa najduže 4 s, ceo ekran najduže 5 s), pa se sajt pojavi odjednom.
+  const t0 = performance.now();
+  const map = $$("iframe").map((f) => new Promise((res) => { f.addEventListener("load", res, { once: true }); setTimeout(res, 4000); }));
+  Promise.race([Promise.all([whenTopReady(), ...map]), new Promise((r) => setTimeout(r, 5000))]).then(() => {
+    hideLangScreen($("#preloader"), t0, 450);
+    setTimeout(warmImages, 800);
+  });
 });
