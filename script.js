@@ -512,7 +512,7 @@ const UI = {
     fabAria: (n) => `Pozovi ${n}`,
     callTitle: "Pozovite nas", callHint: "Pozovite sa telefona ili kopirajte broj.", copy: "Kopiraj broj", copied: "Kopirano ✓", copyFail: "Označi broj i kopiraj", close: "Zatvori",
     zoom: "Uvećaj fotografiju: ", lbLabel: "Uvećana fotografija", lbPrev: "Prethodna fotografija", lbNext: "Sledeća fotografija",
-    ph: "Fotografija uskoro",
+    ph: "Fotografija uskoro", switching: "Promena jezika",
   },
   en: {
     metaTitle: "Stari Kraguj Kragujevac | City tavern in the centre: breakfast, grill, home-style dishes",
@@ -532,7 +532,7 @@ const UI = {
     fabAria: (n) => `Call ${n}`,
     callTitle: "Call us", callHint: "Call from your phone or copy the number.", copy: "Copy number", copied: "Copied ✓", copyFail: "Select the number and copy it", close: "Close",
     zoom: "Enlarge photo: ", lbLabel: "Enlarged photo", lbPrev: "Previous photo", lbNext: "Next photo",
-    ph: "Photo coming soon",
+    ph: "Photo coming soon", switching: "Changing language",
   },
 };
 
@@ -1218,16 +1218,67 @@ function renderAll() {
   bindFab();
 }
 
-/* Promena jezika: stranica se odmah ispiše na drugom jeziku, bez ekrana za učitavanje,
-   a položaj na stranici ostaje isti. */
+/* Promena jezika: preko stranice se na kratko prikaže ekran sa pticom i krugom koji se vrti,
+   ispod njega se sajt ispiše na drugom jeziku, pa ekran nestane. Položaj na stranici ostaje isti.
+   Pri otvaranju sajta ovaj ekran se NE prikazuje (šablon je u <template id="lang-screen"> u index.html). */
+const LANG_SCREEN = { MIN_SHOW: 1100, MAX_WAIT: 2500 };
+let switching = false;
+
+function showLangScreen() {
+  const tpl = $("#lang-screen");
+  if (!tpl) return null;
+  const pl = tpl.content.firstElementChild.cloneNode(true);
+  pl.setAttribute("aria-label", t("switching"));
+  pl.classList.add("is-done");                                      // počinje providan...
+  pl.style.transition = "opacity .25s ease, visibility .25s ease"; // ...i brzo se pojavi
+  document.body.prepend(pl);
+  document.documentElement.classList.add("is-loading");
+  pl.getBoundingClientRect();                                       // da pregledač zabeleži početno stanje
+  pl.classList.remove("is-done");
+  return pl;
+}
+
+function hideLangScreen(pl, startedAt) {
+  const finish = () => {
+    document.documentElement.classList.remove("is-loading");
+    syncHeaderHeight();
+    markLoaded();
+    if (!pl) return;
+    pl.style.transition = ""; // polako bledi (stil iz index.html)
+    pl.classList.add("is-done");
+    setTimeout(() => pl.remove(), 700);
+  };
+  setTimeout(finish, Math.max(0, LANG_SCREEN.MIN_SHOW - (performance.now() - startedAt)));
+}
+
+// fontovi i slike na vrhu stranice (najduže MAX_WAIT ms, da ekran ne ostane zaglavljen)
+function whenTopReady() {
+  const imgs = $$("img:not([loading='lazy'])").filter((i) => !i.closest("dialog")).map((img) => new Promise((res) => {
+    if (img.complete) return res();
+    img.addEventListener("load", res, { once: true });
+    img.addEventListener("error", res, { once: true });
+  }));
+  const fonts = (document.fonts && document.fonts.ready) || Promise.resolve();
+  return Promise.race([Promise.all([...imgs, fonts]), new Promise((r) => setTimeout(r, LANG_SCREEN.MAX_WAIT))]);
+}
+
 function setLang(l) {
-  if (l === LANG) return;
+  if (l === LANG || switching) return;
+  switching = true;
   try { localStorage.setItem("sk-lang", l); } catch (e) { /* privatni režim: izbor se samo ne pamti */ }
   const y = window.scrollY;
-  useLang(l);
-  renderAll();
-  window.scrollTo({ top: y, behavior: "instant" });
-  markLoaded();
+  const t0 = performance.now();
+  const pl = showLangScreen();
+  setTimeout(() => {               // ekran je pokrio stranicu; ispod njega menjamo jezik
+    useLang(l);
+    renderAll();
+    if (pl) pl.setAttribute("aria-label", t("switching"));
+    window.scrollTo({ top: y, behavior: "instant" });
+    whenTopReady().then(() => {
+      hideLangScreen(pl, t0);
+      setTimeout(() => { switching = false; }, LANG_SCREEN.MIN_SHOW + 700);
+    });
+  }, 300);
 }
 
 function startLang() {
