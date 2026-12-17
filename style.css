@@ -348,13 +348,6 @@ section.menu-cat { scroll-margin-top: calc(var(--header-h) + 6px); }
   break-inside: avoid;
 }
 .menu-list .menu-item:last-child { border-bottom: 0; }
-/* mala fotografija uz jelo */
-.menu-item.has-thumb { align-items: center; }
-.menu-item__thumb {
-  flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: 10px;
-  box-shadow: 0 0 0 1px var(--line), 0 4px 10px -6px rgba(40, 30, 10, .4);
-}
-.has-thumb .menu-item__name { flex: 1; }
 .menu-item__name { font-weight: 500; font-size: 1.04rem; }
 .menu-item__name small { display: inline-block; font-weight: 400; font-size: .84rem; color: var(--ink-2); font-style: italic; }
 .menu-item__price {

@@ -112,9 +112,7 @@ const SITE_SR = {
      PROVERITI: sve cene sa vlasnikom, mogu biti zastarele.
      Opisi jela NAMERNO ne postoje (nemamo potvrđene sastojke); "note" je samo
      podatak iz samog jelovnika (gramaža, izbor). Opisi kategorija su opšti.
-     Stavka: { name: "Naziv", price: 450, note: "", show: true }
-     Mala fotografija uz jelo (nije obavezna): img: "images/mini/....jpg", imgAlt: "opis".
-     Male slike su isečci 176x176 iz većih fotografija u images/. */
+     Stavka: { name: "Naziv", price: 450, note: "", show: true } */
   menu: {
     kicker: "Jelovnik",
     title: "Od doručka do večere",
@@ -125,7 +123,7 @@ const SITE_SR = {
       {
         id: "meni-dorucak", title: "Doručak", desc: "Za početak dana u gradu.",
         items: [
-          { name: "Doručak kafane", price: 550, img: "images/mini/dorucak.jpg", imgAlt: "Doručak: jaja, suvo meso, paradajz i ajvar" }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje). PROVERITI: da li je na slici baš „Doručak kafane”
+          { name: "Doručak kafane", price: 550 },
           { name: "Prženice", price: 380 },
           { name: "Šumadijske prženice", price: 500 },
           { name: "Kačamak", price: 430 },
@@ -141,7 +139,7 @@ const SITE_SR = {
           { name: "Pohovani kačkavalj", price: 670 },
           { name: "Grilovani miročki sir", price: 800 },
           { name: "Šumadijski tretman", price: 720 },
-          { name: "Kafansko meze", price: 1390, img: "images/mini/meze.jpg", imgAlt: "Meze: suvo meso, kobasica, sir i masline" }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje). PROVERITI: da li je na slici baš „Kafansko meze”
+          { name: "Kafansko meze", price: 1390 },
           { name: "Pohovana punjena paprika", price: 800 },
         ],
       },
@@ -168,7 +166,7 @@ const SITE_SR = {
       },
       {
         id: "meni-riba", title: "Riba", desc: "",
-        items: [{ name: "Pastrmka", price: 900, img: "images/mini/pastrmka-1.jpg", imgAlt: "Pastrmka sa krompir salatom" }], // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
+        items: [{ name: "Pastrmka", price: 900 }],
       },
       {
         id: "meni-rostilj", title: "Roštilj", desc: "Jela sa roštilja.",
@@ -178,7 +176,7 @@ const SITE_SR = {
           { name: "Ćevapi na kajmaku", price: 1060 },
           { name: "Punjena pljeskavica", price: 1050 },
           { name: "Roštiljska kobasica", price: 960 },
-          { name: "Pileći file", price: 960, img: "images/mini/pileci-file.jpg", imgAlt: "Grilovani pileći file" }, // PROVERITI: izvor slike (zameniti vlasnikovom pre predaje)
+          { name: "Pileći file", price: 960 },
           { name: "Rolovana punjena piletina", price: 1140 },
         ],
       },
@@ -584,13 +582,11 @@ const findDish = (name) => {
 };
 
 /* Jedno jelo u jelovniku: naziv (uvek srpski), napomena i, na engleskom, kratak prevod ispod naziva. */
-const menuItem = (i, thumb = true) => {
+const menuItem = (i) => {
   const en = LANG === "en";
   const gloss = en ? GLOSS_EN[i.name] : "";
   const note = en && NOTE_EN[i.note] ? NOTE_EN[i.note] : i.note;
-  const pic = thumb && i.img;
-  return `<li class="menu-item${pic ? " has-thumb" : ""}">
-    ${pic ? `<img class="menu-item__thumb" src="${esc(i.img)}" alt="${esc(i.imgAlt || i.name)}" width="176" height="176" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+  return `<li class="menu-item">
     <span class="menu-item__name">${esc(i.name)}${note ? ` <small>${esc(note)}</small>` : ""}${gloss ? `<em class="menu-item__gloss">${esc(gloss)}</em>` : ""}</span>
     ${i.price ? `<span class="menu-item__price">${esc(price(i.price))}</span>` : ""}
   </li>`;
@@ -843,7 +839,7 @@ function renderBreakfast() {
       <div class="breakfast__copy">
         ${sectionHead(b.kicker, b.title, "dorucak", `<p class="section-lead">${esc(b.text)}</p>`)}
         <ul class="menu-list menu-list--single reveal">
-          ${b.dishes.map(findDish).filter(Boolean).map((i) => menuItem(i, false)).join("")}
+          ${b.dishes.map(findDish).filter(Boolean).map((i) => menuItem(i)).join("")}
         </ul>
         <a class="link-arrow reveal" href="#meni-dorucak">${esc(t("fullBreakfast"))} ${icon("arrow")}</a>
       </div>
