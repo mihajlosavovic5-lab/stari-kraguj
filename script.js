@@ -118,7 +118,7 @@ const SITE_SR = {
   menu: {
     kicker: "Jelovnik",
     title: "Od doručka do večere",
-    intro: "Doručak, čorbe, gotova jela, roštilj i specijaliteti sa sela. Izaberite kategoriju i pogledajte cene.",
+    intro: "Doručak, čorbe, gotova jela, roštilj i specijaliteti sa sela, sa cenama.",
     note: "Cene su informativne i mogu se promeniti.",
     currency: "din",
     categories: [
@@ -366,7 +366,7 @@ const SITE_EN = {
   menu: {
     kicker: "Menu",
     title: "From breakfast to dinner",
-    intro: "Breakfast, soups, ready dishes, grilled meats and village specialities. Pick a category and see the prices.",
+    intro: "Breakfast, soups, ready dishes, grilled meats and village specialities, with prices.",
     note: "Prices are for guidance only and may change.",
     currency: "RSD",
     categories: [
@@ -503,7 +503,7 @@ const UI = {
     call: "Pozovi", viewMenu: "Pogledaj jelovnik", directions: "Navigacija", openNew: "(otvara se u novom prozoru)",
     ratingOn: (s, c) => `na ${s}-u (${c})`,
     today: "Danas", address: "Adresa", phone: "Telefon", centre: "centar, ", wolt: "Poruči na Wolt-u", woltHours: "Dostava pon–sub 9–21h",
-    menuNav: "Kategorije jelovnika", from8: "od 8:00", fullBreakfast: "Ceo doručak u jelovniku",
+    from8: "od 8:00", fullBreakfast: "Ceo doručak u jelovniku",
     scoreAria: "Ocene gostiju", scoreMeta: (s, c) => `na ${s}-u · ${c}`, woltScore: (c) => `na Wolt-u · ${c} ocena`, allReviews: "Sve recenzije na Google-u",
     hoursTitle: "Radno vreme", hoursCaption: "Radno vreme po danima", todayBadge: "danas",
     addrPhone: "Adresa i telefon", sameStreet: "U istoj ulici", website: "Sajt", mapTitle: "Mapa", openNav: "Otvori navigaciju",
@@ -523,7 +523,7 @@ const UI = {
     call: "Call", viewMenu: "View the menu", directions: "Directions", openNew: "(opens in a new window)",
     ratingOn: (s, c) => `on ${s} (${c})`,
     today: "Today", address: "Address", phone: "Phone", centre: "city centre, ", wolt: "Order on Wolt", woltHours: "Delivery Mon–Sat 9–21",
-    menuNav: "Menu categories", from8: "from 8:00", fullBreakfast: "See all breakfast dishes",
+    from8: "from 8:00", fullBreakfast: "See all breakfast dishes",
     scoreAria: "Guest ratings", scoreMeta: (s, c) => `on ${s} · ${c}`, woltScore: (c) => `on Wolt · ${c} ratings`, allReviews: "All reviews on Google",
     hoursTitle: "Opening hours", hoursCaption: "Opening hours by day", todayBadge: "today",
     addrPhone: "Address and phone", sameStreet: "On the same street", website: "Website", mapTitle: "Map", openNav: "Open directions",
@@ -790,11 +790,6 @@ function renderMenu() {
     <div class="container">
       ${sectionHead(m.kicker, m.title, "jelovnik", `<p class="section-lead">${esc(m.intro)}</p>`)}
     </div>
-    <nav class="menu-nav" aria-label="${esc(t("menuNav"))}">
-      <ul class="menu-nav__list">
-        ${cats.map((c) => `<li><a class="menu-nav__chip" href="#${c.id}">${esc(c.title)}</a></li>`).join("")}
-      </ul>
-    </nav>
     <div class="container">
       <div class="menu-board">
         ${cats.map((c) => `
@@ -1054,12 +1049,10 @@ function renderSchema() {
    PONAŠANJE (meni, jelovnik, lightbox, efekti, poziv)
    ===================================================================== */
 
-/* Visina zaglavlja u CSS promenljivoj --header-h (za lepljivu traku kategorija i skok na sekcije). */
+/* Visina zaglavlja u CSS promenljivoj --header-h (za skok na sekcije ispod zaglavlja). */
 function syncHeaderHeight() {
   const h = $(".site-header").offsetHeight;
   document.documentElement.style.setProperty("--header-h", `${h}px`);
-  const mn = $(".menu-nav");
-  if (mn) document.documentElement.style.setProperty("--menunav-h", `${mn.offsetHeight}px`);
 }
 
 function initNav() {
@@ -1078,47 +1071,6 @@ function initNav() {
   document.addEventListener("click", (e) => {
     if (document.body.classList.contains("menu-open") && !e.target.closest(".nav")) setOpen(false);
   });
-}
-
-/* Traka kategorija jelovnika: aktivna kategorija se označava dok se lista,
-   i traka se sama pomera vodoravno da aktivno dugme bude vidljivo.
-   bindMenuNav() se poziva posle svakog ispisivanja (i pri promeni jezika). */
-const MN = { bar: null, list: null, chips: [], cats: [], current: null };
-
-function updateMenuNav() {
-  if (!MN.bar || !MN.cats.length) return;
-  const line = MN.bar.getBoundingClientRect().bottom + 40;
-  let id = null;
-  MN.cats.forEach((c) => { if (c && c.getBoundingClientRect().top <= line) id = c.id; });
-  id = id || MN.cats[0].id;
-  if (id !== MN.current) {
-    MN.current = id;
-    MN.chips.forEach((a) => {
-      const on = a.getAttribute("href") === "#" + id;
-      a.classList.toggle("is-active", on);
-      if (on) {
-        a.setAttribute("aria-current", "true");
-        const left = a.offsetLeft - (MN.list.clientWidth - a.offsetWidth) / 2;
-        MN.list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-      } else a.removeAttribute("aria-current");
-    });
-  }
-  MN.bar.classList.toggle("is-stuck", MN.bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(MN.bar).top) + 1);
-}
-
-function bindMenuNav() {
-  MN.bar = $(".menu-nav");
-  MN.list = $(".menu-nav__list");
-  MN.chips = $$(".menu-nav__chip");
-  MN.cats = MN.chips.map((a) => $(a.getAttribute("href")));
-  MN.current = null;
-  updateMenuNav();
-}
-
-function initMenuNav() {
-  let ticking = false;
-  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; updateMenuNav(); }); } }, { passive: true });
-  window.addEventListener("resize", updateMenuNav);
 }
 
 function initLightbox() {
@@ -1213,7 +1165,6 @@ function renderAll() {
   applyStatic();
   syncHeaderHeight();
   updateStatus();
-  bindMenuNav();
   bindScrollTargets();
   bindFab();
 }
@@ -1457,7 +1408,6 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", syncHeaderHeight);
 
   initNav();
-  initMenuNav();
   initLightbox();
   initLang();
   initScrollEffects();

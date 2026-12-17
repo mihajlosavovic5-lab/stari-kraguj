@@ -32,7 +32,6 @@
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(40, 30, 10, .06), 0 10px 30px -12px rgba(40, 30, 10, .22);
   --header-h: 68px;
-  --menunav-h: 58px;
 
   /* Tekstura papira (blagi šum), bez dodatnog fajla */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38 0 0 0 0 .29 0 0 0 0 .16 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -323,33 +322,6 @@ section[id] { scroll-margin-top: var(--header-h); }
 .section--menu { padding-top: 56px; }
 .section--menu .section-head { margin-bottom: 22px; }
 
-/* Lepljiva traka kategorija */
-.menu-nav {
-  position: sticky; top: var(--header-h); z-index: 50;
-  background: rgba(246, 239, 225, .94);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  border-block: 1px solid transparent;
-  transition: border-color .25s, box-shadow .25s;
-}
-.menu-nav.is-stuck { border-color: var(--line); box-shadow: 0 8px 18px -16px rgba(40, 30, 10, .55); }
-.menu-nav__list {
-  list-style: none; margin: 0 auto; padding: 10px 20px;
-  width: min(1200px, 100%);
-  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent);
-          mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 24px), transparent);
-}
-.menu-nav__list::-webkit-scrollbar { display: none; }
-.menu-nav__list li { flex: none; scroll-snap-align: start; }
-.menu-nav__chip {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px;
-  background: var(--card); border: 1.5px solid var(--line); color: var(--ink);
-  font-weight: 500; font-size: .95rem; text-decoration: none; white-space: nowrap;
-  transition: background .2s, color .2s, border-color .2s;
-}
-.menu-nav__chip:hover { border-color: var(--green); color: var(--green); }
-.menu-nav__chip.is-active { background: var(--green); border-color: var(--green); color: #fff; }
-
 /* Kartica jelovnika (izgled starog štampanog jelovnika) */
 .menu-board {
   margin-top: 22px;
@@ -363,8 +335,8 @@ section[id] { scroll-margin-top: var(--header-h); }
   padding: 26px 4px 22px;
   border-top: 1px solid var(--line);
 }
-/* skok na kategoriju: ispod zaglavlja i trake kategorija (jača specifičnost od section[id]) */
-section.menu-cat { scroll-margin-top: calc(var(--header-h) + var(--menunav-h) + 6px); }
+/* skok na kategoriju (npr. "Ceo doručak u jelovniku"): odmah ispod zaglavlja (jača specifičnost od section[id]) */
+section.menu-cat { scroll-margin-top: calc(var(--header-h) + 6px); }
 .menu-cat:first-child { border-top: 0; }
 .menu-cat__head h3 { font-size: 1.65rem; color: var(--green); margin-bottom: .15em; }
 .menu-cat__head p { margin: 0 0 10px; color: var(--ink-2); font-size: .95rem; font-style: italic; }
