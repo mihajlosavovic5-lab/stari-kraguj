@@ -646,3 +646,24 @@ html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity:
 
 
 .lang-btn:focus-visible { outline-offset: 4px; }
+
+/* ---------- Dugmad: blago uzdizanje pri prelasku mišem ----------
+   Svako dugme se lagano podigne i dobije mekšu, dublju senku, kao da čeka da ga neko pritisne.
+   Samo na uređajima sa mišem (na dodir nema "hover"), i isključeno uz "smanjeno kretanje". */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn, .call-fab, .lang-btn, .nav__toggle, .socials a, .lightbox__btn {
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease, background-color .2s, color .2s, border-color .2s, opacity .3s, visibility .3s;
+  }
+  .btn:hover, .call-fab.is-visible:hover, .nav__toggle:hover, .socials a:hover { transform: translateY(-4px); }
+  .lang-btn:hover { transform: translateY(-4px) scale(1.04); }
+  .lightbox__close:hover { transform: translateY(-3px); }
+  .lightbox__prev:hover, .lightbox__next:hover { transform: translateY(calc(-50% - 3px)); }
+  .btn:active, .call-fab:active, .nav__toggle:active, .socials a:active { transform: translateY(-1px); transition-duration: .1s; }
+
+  .btn--green:hover, .btn--leaf:hover { box-shadow: 0 16px 24px -10px rgba(37, 106, 60, .7); }
+  .btn--outline:hover, .btn--wolt:hover { box-shadow: 0 14px 22px -12px rgba(37, 106, 60, .6); }
+  .call-fab.is-visible:hover { box-shadow: 0 18px 32px -10px rgba(37, 106, 60, .75); }
+  .lang-btn:hover { box-shadow: 0 0 0 1px var(--green), 0 12px 18px -8px rgba(40, 30, 10, .6); }
+  .nav__toggle:hover, .socials a:hover { box-shadow: 0 12px 20px -12px rgba(40, 30, 10, .45); }
+  .lightbox__btn:hover { box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .6); }
+}
