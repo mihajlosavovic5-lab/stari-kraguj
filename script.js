@@ -735,7 +735,7 @@ function renderHero() {
         <p class="hero__intro">${esc(SITE.heroIntro)}</p>
         <div class="hero__cta" data-hero-cta>
           <a class="btn btn--green btn--lg" href="#jelovnik">${icon("menu")} ${esc(t("viewMenu"))}</a>
-          <a class="btn btn--bordo btn--lg" href="tel:${SITE.phone.tel}">${icon("phone")} ${esc(t("call"))}</a>
+          <a class="btn btn--leaf btn--lg" href="tel:${SITE.phone.tel}">${icon("phone")} ${esc(t("call"))}</a>
           <a class="btn btn--outline btn--lg" href="${esc(SITE.links.directions)}" target="_blank" rel="noopener">${icon("nav")} ${esc(t("directions"))}</a>
         </div>
         <div class="hero__meta">
