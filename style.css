@@ -204,8 +204,6 @@ section[id] { scroll-margin-top: var(--header-h); }
   font-family: var(--font-head); font-weight: 600; font-size: 1.25rem; border-bottom: 1px dashed var(--line);
 }
 .nav__list a.is-active:not(.btn) { color: var(--slate); }
-.nav__call { margin-top: 12px; }
-.nav__call .btn { width: 100%; }
 
 @media (min-width: 960px) {
   .nav { order: 1; }
@@ -224,8 +222,9 @@ section[id] { scroll-margin-top: var(--header-h); }
   }
   .nav__list a:not(.btn):hover::after, .nav__list a.is-active:not(.btn)::after { transform: scaleX(1); }
   .nav__list a.is-active:not(.btn) { color: var(--slate); }
-  .nav__call { margin: 0 0 0 10px; }
-  .header__inner { min-height: 76px; }
+  /* isti razmak (28px) između svih stavki menija i zastave: 4px razmak + po 12px unutrašnjeg razmaka linka,
+     a od poslednjeg linka do zastave 16px razmak + 12px unutrašnjeg razmaka */
+  .header__inner { min-height: 76px; gap: 16px; }
   .logo__mark { width: 60px; }
 }
 

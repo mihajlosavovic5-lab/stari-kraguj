@@ -721,8 +721,7 @@ function renderHeader() {
     <span class="logo__text"><span class="logo__name">${esc(SITE.name)}</span><span class="logo__sub">${esc(t("logoSub"))}</span></span>`;
   logo.setAttribute("aria-label", t("toTop", SITE.name));
   $("#nav-menu").innerHTML =
-    SITE.nav.map((n) => `<li><a href="#${n.id}">${esc(n.label)}</a></li>`).join("") +
-    `<li class="nav__call"><a class="btn btn--green btn--sm" href="tel:${SITE.phone.tel}">${icon("phone")} ${esc(t("call"))}</a></li>`;
+    SITE.nav.map((n) => `<li><a href="#${n.id}">${esc(n.label)}</a></li>`).join("");
 }
 
 function renderHero() {
