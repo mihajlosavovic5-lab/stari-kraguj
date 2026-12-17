@@ -16,13 +16,15 @@
   --ink-2: #4f5a50;
   --line: #d9ccb2;
   /* Akcenti */
-  --green: #1e4a37;
-  --green-2: #163a2b;
-  --green-soft: #dfe7dc;
+  /* Zelena je boja kape (šajkače) sa ptice iz loga: svetlija, sveža. --green-cap je tačna boja kape (za akcente, ne za tekst). */
+  --green: #2d7a45;
+  --green-2: #256a3c;
+  --green-cap: #71b47a;
+  --green-soft: #e0efdf;
   --bordo: #8b2635;
   --bordo-2: #741d2b;
-  --gold: #e3c27e;
-  --cream-on-green: #efe7d6;
+  --gold: #f0d899;
+  --cream-on-green: #f7f1e2;
 
   --font-head: "Zilla Slab", Rockwell, "Roboto Slab", "DejaVu Serif", Georgia, serif;
   --font-body: "Work Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -109,7 +111,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 .btn:active { transform: translateY(0); }
 .btn--lg { min-height: 52px; padding: .8em 1.4em; font-size: 1.04rem; }
 .btn--sm { min-height: 40px; padding: .5em 1em; font-size: .95rem; }
-.btn--green { background: var(--green); color: #fff; box-shadow: 0 6px 16px -8px rgba(30, 74, 55, .8); }
+.btn--green { background: var(--green); color: #fff; box-shadow: 0 6px 16px -8px rgba(45, 122, 69, .8); }
 .btn--green:hover { background: var(--green-2); color: #fff; }
 .btn--bordo { background: var(--bordo); color: #fff; box-shadow: 0 6px 16px -8px rgba(139, 38, 53, .8); }
 .btn--bordo:hover { background: var(--bordo-2); color: #fff; }
@@ -132,10 +134,10 @@ section[id] { scroll-margin-top: var(--header-h); }
 }
 .status__dot { width: 10px; height: 10px; border-radius: 50%; background: #a23a3a; box-shadow: 0 0 0 4px rgba(162, 58, 58, .16); margin-right: .25em; }
 .status__label { color: var(--bordo); font-weight: 600; }
-.status.is-open .status__dot { background: #2f7d4f; box-shadow: 0 0 0 4px rgba(47, 125, 79, .18); animation: pulse 2.4s ease-in-out infinite; }
-.status.is-open .status__label { color: #1f6a3f; }
+.status.is-open .status__dot { background: var(--green-cap); box-shadow: 0 0 0 4px rgba(113, 180, 122, .28); animation: pulse 2.4s ease-in-out infinite; }
+.status.is-open .status__label { color: #25683c; }
 .status--sm { font-size: .88rem; display: flex; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(47, 125, 79, .05); } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(113, 180, 122, .08); } }
 
 /* Ocena */
 .stars { display: inline-flex; gap: 1px; color: #c9922c; }
@@ -231,7 +233,7 @@ section[id] { scroll-margin-top: var(--header-h); }
   position: relative; overflow: hidden;
   padding: 36px 0 64px;
   background:
-    radial-gradient(60% 70% at 85% 30%, rgba(30, 74, 55, .10), transparent 70%),
+    radial-gradient(60% 70% at 85% 30%, rgba(113, 180, 122, .20), transparent 70%),
     radial-gradient(50% 50% at 0% 100%, rgba(139, 38, 53, .07), transparent 70%);
 }
 /* Karirana traka (kao stolnjaci u sali) na dnu hero dela */
@@ -304,7 +306,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 /* ---------- Sekcije ---------- */
 .section { padding: 72px 0; }
 .section--paper2 { background: var(--paper-2) var(--grain); }
-.section--green { background: var(--green) var(--chalk); color: var(--cream-on-green); }
+.section--green { background: var(--green-2) var(--chalk); color: var(--cream-on-green); }
 @media (min-width: 960px) { .section { padding: 104px 0; } }
 
 .section-head { max-width: 720px; margin-bottom: 34px; }
@@ -402,7 +404,7 @@ section.menu-cat { scroll-margin-top: calc(var(--header-h) + 6px); }
 /* ---------- Slike i placeholder ---------- */
 .img-box {
   position: relative; overflow: hidden; border-radius: var(--radius);
-  background: var(--paper-2) linear-gradient(135deg, rgba(30, 74, 55, .06), rgba(139, 38, 53, .06));
+  background: var(--paper-2) linear-gradient(135deg, rgba(45, 122, 69, .06), rgba(139, 38, 53, .06));
 }
 .img-box img { width: 100%; height: auto; transition: opacity .5s ease, transform .6s ease; }
 html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity: 0; }
