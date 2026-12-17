@@ -506,7 +506,9 @@ html.js .img-box:not(.is-loaded):not(.is-missing) img[loading="lazy"] { opacity:
 @media (min-width: 720px) { .themes { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1040px) {
   .reviews { grid-template-columns: 340px 1fr; gap: 24px; }
-  .scorecard { position: sticky; top: calc(var(--header-h) + 20px); }
+  /* blok sa ocenom je iste visine kao polja desno (isti gornji i donji rub); sadržaj je ravnomerno raspoređen */
+  .reviews { align-items: stretch; }
+  .scorecard { align-content: space-between; }
 }
 
 /* ---------- Kontakt ---------- */
